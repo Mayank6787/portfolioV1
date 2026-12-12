@@ -1,0 +1,16 @@
+# Dependencies (excludes client/node_modules and server/node_modules)
+node_modules/
+
+# Environment variables (never commit real MongoDB credentials)
+.env
+.env.local
+.env.*.local
+
+# Production builds
+dist/
+build/
+
+# Logs & OS files
+*.log
+.DS_Store
+Thumbs.db

@@ -1,0 +1,140 @@
+@import url('https://fonts.googleapis.com/css2?family=Archivo+Black&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&display=swap');
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    background-color: #F05323;
+    color: #11223E;
+    font-family: 'Inter', sans-serif;
+  }
+
+  body {
+    background-color: #fb5724;
+    color: #11223e;
+    font-family: 'Inter', sans-serif;
+    overflow-x: hidden;
+    scrollbar-width: none; /* Firefox */
+    -ms-overflow-style: none; /* Legacy Edge */
+  }
+
+  html::-webkit-scrollbar,
+  body::-webkit-scrollbar {
+    display: none; /* Chrome, Safari, Edge */
+  }
+}
+
+/* Lenis smooth scroll helpers */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+/* Editorial high-contrast duotone portrait treatment */
+.duotone-portrait {
+  mix-blend-mode: multiply;
+  filter: grayscale(100%) contrast(1.38) brightness(1.04);
+}
+
+/* Smooth page-wide background cross-fade (#F05323 <-> #11223E) */
+.theme-canvas {
+  transition: background-color 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+    color 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Global monochrome film-grain texture (matches video's tactile surface) */
+/* Global CRT effect: scanlines + subtle static grain + soft vignette */
+.crt-overlay {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 60;
+  background:
+    /* Fine horizontal CRT scanlines */
+    repeating-linear-gradient(
+      0deg,
+      rgba(0, 0, 0, 0.14) 0px,
+      rgba(0, 0, 0, 0.14) 1px,
+      transparent 1px,
+      transparent 3px
+    ),
+    /* Soft CRT tube edge vignette */
+    radial-gradient(
+      circle at center,
+      transparent 60%,
+      rgba(0, 0, 0, 0.22) 100%
+    );
+  opacity: 0.45;
+  mix-blend-mode: multiply;
+}
+
+/* Animated phosphor grain layer on top of scanlines */
+.crt-overlay::after {
+  content: '';
+  position: absolute;
+  inset: -10%;
+  opacity: 0.08;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  animation: crt-grain 0.35s steps(2) infinite;
+}
+
+@keyframes crt-grain {
+  0% { transform: translate(0, 0); }
+  25% { transform: translate(-1%, 1%); }
+  50% { transform: translate(1%, -1%); }
+  75% { transform: translate(-1%, -1%); }
+  100% { transform: translate(0, 0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .crt-overlay::after {
+    animation: none;
+  }
+}
+
+/* Centered-left feathered duotone portrait blend */
+.duotone-portrait {
+  mix-blend-mode: luminosity;
+  filter: grayscale(100%) contrast(1.28) brightness(1.06);
+  -webkit-mask-image: radial-gradient(ellipse 68% 78% at 50% 48%, #000 55%, transparent 100%);
+  mask-image: radial-gradient(ellipse 68% 78% at 50% 48%, #000 55%, transparent 100%);
+}
+
+/* Matches jeanrottner.com <canvas id="noise" class="noise"> */
+.noise {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+  z-index: 5; /* Sits over bg & portrait (z-0), cleanly under text (z-10) and navbar (z-50) */
+}
+
+/* Guaranteed ultra-bold poster display font (matches LES VRAIES RENCONTRES) */
+.hero-word {
+  font-family: 'Archivo Black', 'Montserrat', 'Arial Black', sans-serif;
+  font-weight: 900;
+  text-transform: uppercase;
+  line-height: 0.84;
+  letter-spacing: -0.045em;
+}
+
+/* Soft edge fade for the pre-tinted portrait photo (no grayscale strip) */
+.hero-portrait-fade {
+  -webkit-mask-image: radial-gradient(ellipse 72% 82% at 50% 48%, #000 58%, transparent 100%);
+  mask-image: radial-gradient(ellipse 72% 82% at 50% 48%, #000 58%, transparent 100%);
+}
