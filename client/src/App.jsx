@@ -18,7 +18,7 @@ function HomePage({ isDarkTheme }) {
     <main>
       <Hero />
       <ProjectList isDarkTheme={isDarkTheme} />
-      <AboutSection />
+      <AboutSection isDarkTheme={isDarkTheme} />
       <ContactForm />
     </main>
   );
@@ -42,8 +42,8 @@ export default function App() {
       ScrollTrigger.create({
         trigger: "#hero",
         start: "bottom top",
-        endTrigger: "#about",
-        end: "top 35%",
+        endTrigger: "#about-content",
+        end: "top 15%",
         onEnter: () => setIsDarkTheme(true),
         onLeave: () => setIsDarkTheme(false),
         onEnterBack: () => setIsDarkTheme(true),

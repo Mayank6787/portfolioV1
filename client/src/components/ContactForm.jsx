@@ -1,14 +1,105 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import axios from 'axios';
-import SplitTextReveal from './SplitTextReveal';
+import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import RollButton from './RollButton';
+
+gsap.registerPlugin(ScrollTrigger);
 
 const INITIAL_FORM = { name: '', email: '', message: '' };
 
+function BlurHeadline({ lines, className = '' }) {
+  return (
+    <h2 className={className} aria-label={lines.join(' ')}>
+      {lines.map((line, lineIdx) => (
+        <span key={lineIdx} className="block" aria-hidden="true">
+          {Array.from(line).map((char, charIdx) => (
+            <span
+              key={`${lineIdx}-${charIdx}`}
+              className="contact-blur-char inline-block will-change-[transform,filter,opacity]"
+            >
+              {char === ' ' ? '\u00A0' : char}
+            </span>
+          ))}
+        </span>
+      ))}
+    </h2>
+  );
+}
+
 export default function ContactForm() {
+  const sectionRef = useRef(null);
   const [formData, setFormData] = useState(INITIAL_FORM);
   const [fieldErrors, setFieldErrors] = useState({});
   const [status, setStatus] = useState({ type: 'idle', message: '' });
+
+  useEffect(() => {
+    const el = sectionRef.current;
+    if (!el) return undefined;
+
+    const prefersReducedMotion = window.matchMedia(
+      '(prefers-reduced-motion: reduce)'
+    ).matches;
+    if (prefersReducedMotion) return undefined;
+
+    const ctx = gsap.context(() => {
+      const chars = el.querySelectorAll('.contact-blur-char');
+      const items = el.querySelectorAll('.contact-blur-item');
+
+      // Per-character blur-to-sharp reveal (inspired by jeanrottner.com data-effect-blur)
+      gsap.fromTo(
+        chars,
+        {
+          filter: 'blur(12px)',
+          opacity: 0,
+          y: 22,
+          scale: 0.88,
+          rotate: -3,
+        },
+        {
+          filter: 'blur(0px)',
+          opacity: 1,
+          y: 0,
+          scale: 1,
+          rotate: 0,
+          duration: 0.9,
+          stagger: 0.03,
+          ease: 'power3.out',
+          scrollTrigger: {
+            trigger: el,
+            start: 'top 80%',
+            once: true,
+          },
+        }
+      );
+
+      // Gentle blur-fade nudge for subtitle & form inputs
+      gsap.fromTo(
+        items,
+        {
+          filter: 'blur(8px)',
+          opacity: 0,
+          y: 18,
+        },
+        {
+          filter: 'blur(0px)',
+          opacity: 1,
+          y: 0,
+          duration: 0.85,
+          stagger: 0.1,
+          delay: 0.15,
+          ease: 'power3.out',
+          scrollTrigger: {
+            trigger: el,
+            start: 'top 78%',
+            once: true,
+          },
+        }
+      );
+    }, sectionRef);
+
+    return () => ctx.revert();
+  }, []);
 
   const handleChange = (event) => {
     const { name, value } = event.target;
@@ -48,25 +139,29 @@ export default function ContactForm() {
     'w-full bg-transparent border border-navy px-4 py-3.5 text-sm md:text-base text-navy placeholder:text-navy/55 focus:outline-none focus:bg-navy/[0.04] transition-colors';
 
   return (
-<section id="contact" className="w-full px-6 py-24 md:px-10 md:py-32">
+    <section
+      id="contact"
+      ref={sectionRef}
+      className="relative z-10 w-full px-6 py-24 md:px-10 md:py-32"
+    >
       <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
         <div className="lg:col-span-5">
-          <span className="block text-xs md:text-sm uppercase tracking-widest text-navy font-medium mb-6">
+          <span className="contact-blur-item block text-xs md:text-sm uppercase tracking-widest text-navy font-medium mb-6">
             CONTACT
           </span>
-          <SplitTextReveal
-            as="h2"
-            text={['START A', 'CONVERSATION']}
-            triggerOnScroll
-            className="font-display uppercase text-navy text-section-display tracking-tight mb-6"
+
+          <BlurHeadline
+            lines={['START A', 'CONVERSATION']}
+            className="hero-word text-navy text-[clamp(2.8rem,6.2vw,6.2rem)] leading-[0.9] mb-8"
           />
-          <p className="font-serif italic text-2xl md:text-3xl text-offwhite leading-snug max-w-md">
+
+          <p className="contact-blur-item font-serif italic text-2xl md:text-3xl text-offwhite leading-snug max-w-md">
             Have a project in mind, a role to discuss, or simply want to say hello?
           </p>
         </div>
 
         <form onSubmit={handleSubmit} noValidate className="lg:col-span-7 space-y-6">
-          <div>
+          <div className="contact-blur-item">
             <label
               htmlFor="contact-name"
               className="block text-xs uppercase tracking-widest text-navy font-medium mb-2"
@@ -90,7 +185,7 @@ export default function ContactForm() {
             )}
           </div>
 
-          <div>
+          <div className="contact-blur-item">
             <label
               htmlFor="contact-email"
               className="block text-xs uppercase tracking-widest text-navy font-medium mb-2"
@@ -114,7 +209,7 @@ export default function ContactForm() {
             )}
           </div>
 
-          <div>
+          <div className="contact-blur-item">
             <label
               htmlFor="contact-message"
               className="block text-xs uppercase tracking-widest text-navy font-medium mb-2"
@@ -151,7 +246,7 @@ export default function ContactForm() {
             </div>
           )}
 
-          <div className="pt-2">
+          <div className="contact-blur-item pt-2">
             <RollButton
               type="submit"
               disabled={status.type === 'loading'}
