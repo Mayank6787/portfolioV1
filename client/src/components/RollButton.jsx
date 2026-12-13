@@ -1,6 +1,6 @@
-import { useRef } from 'react';
-import { Link } from 'react-router-dom';
-import gsap from 'gsap';
+import { useEffect, useRef } from "react";
+import { Link } from "react-router-dom";
+import gsap from "gsap";
 
 /**
  * Dual-Text Rolling Pill Button.
@@ -12,11 +12,12 @@ export default function RollButton({
   to,
   href,
   onClick,
-  type = 'button',
+  type = "button",
   disabled = false,
   borderless = false,
   darkSurface = false,
-  className = '',
+  mobileFilled = false, 
+  className = "",
   target,
   rel,
   ariaLabel,
@@ -25,59 +26,81 @@ export default function RollButton({
   const topTextRef = useRef(null);
   const bottomTextRef = useRef(null);
 
- const restingColor = darkSurface ? '#FB5724' : '#11223E';
-const hoverBg = darkSurface ? '#FB5724' : '#11223E';
-const hoverColor = darkSurface ? '#11223E' : '#FB5724';
+  useEffect(() => {
+    if (pillRef.current) {
+      gsap.killTweensOf(pillRef.current);
+      gsap.set(pillRef.current, { clearProps: "color,backgroundColor" });
+    }
+  }, [darkSurface]);
+
+  const restingColor = darkSurface ? "#FB5724" : "#11223E";
+  const hoverBg = darkSurface ? "#FB5724" : "#11223E";
+  const hoverColor = darkSurface ? "#11223E" : "#FB5724";
 
   const handleEnter = () => {
     if (disabled) return;
-    gsap.killTweensOf([pillRef.current, topTextRef.current, bottomTextRef.current]);
+    gsap.killTweensOf([
+      pillRef.current,
+      topTextRef.current,
+      bottomTextRef.current,
+    ]);
 
     gsap.to(pillRef.current, {
-      backgroundColor: borderless ? 'transparent' : hoverBg,
-      color: borderless ? (darkSurface ? '#FAF7F2' : '#11223E') : hoverColor,
+      backgroundColor: borderless ? "transparent" : hoverBg,
+      color: borderless ? (darkSurface ? "#FAF7F2" : "#11223E") : hoverColor,
       duration: 0.35,
-      ease: 'power3.out',
+      ease: "power3.out",
     });
     gsap.to([topTextRef.current, bottomTextRef.current], {
       yPercent: -100,
       duration: 0.35,
-      ease: 'power3.out',
+      ease: "power3.out",
     });
   };
 
-  const handleLeave = () => {
+const handleLeave = () => {
     if (disabled) return;
     gsap.killTweensOf([pillRef.current, topTextRef.current, bottomTextRef.current]);
 
+    const isMobileSolid =
+      mobileFilled && !darkSurface && window.innerWidth < 640;
+
     gsap.to(pillRef.current, {
-      backgroundColor: 'transparent',
-      color: restingColor,
+      backgroundColor: isMobileSolid ? "#11223E" : "transparent",
+      color: isMobileSolid ? "#FB5724" : restingColor,
       duration: 0.35,
-      ease: 'power3.out',
+      ease: "power3.out",
+      onComplete: () => {
+        gsap.set(pillRef.current, { clearProps: "color,backgroundColor" });
+      },
     });
+
     gsap.to([topTextRef.current, bottomTextRef.current], {
       yPercent: 0,
       duration: 0.35,
-      ease: 'power3.out',
+      ease: "power3.out",
     });
   };
 
-  const sharedClasses = [
-    'inline-flex items-center justify-center rounded-full transition-[border-color,color] duration-500',
+ const sharedClasses = [
+    "inline-flex items-center justify-center rounded-full transition-[border-color,color,background-color] duration-500",
     borderless
-      ? 'border border-transparent px-3 py-2'
+      ? "border border-transparent px-3 py-2"
       : darkSurface
-        ? 'border border-vermilion px-5 py-2'
-        : 'border border-navy px-5 py-2',
-    darkSurface ? 'text-vermilion' : 'text-navy',
-    'bg-transparent text-xs md:text-[13px] font-medium uppercase tracking-widest',
-    'cursor-pointer select-none focus:outline-none',
-    disabled ? 'opacity-50 pointer-events-none' : '',
+        ? "border border-vermilion px-5 py-2"
+        : "border border-navy px-5 py-2",
+    darkSurface
+      ? "bg-transparent text-vermilion"
+      : mobileFilled
+        ? "bg-navy text-vermilion sm:bg-transparent sm:text-navy"
+        : "bg-transparent text-navy",
+    "text-xs md:text-[13px] font-medium uppercase tracking-widest",
+    "cursor-pointer select-none focus:outline-none",
+    disabled ? "opacity-50 pointer-events-none" : "",
     className,
   ]
     .filter(Boolean)
-    .join(' ');
+    .join(" ");
 
   const content = (
     <span className="relative block overflow-hidden leading-none h-[1.15em]">
@@ -123,7 +146,7 @@ const hoverColor = darkSurface ? '#11223E' : '#FB5724';
         href={href}
         onClick={onClick}
         target={target}
-        rel={target === '_blank' ? rel || 'noopener noreferrer' : rel}
+        rel={target === "_blank" ? rel || "noopener noreferrer" : rel}
         aria-label={ariaLabel}
         className={sharedClasses}
         {...eventHandlers}

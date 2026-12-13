@@ -86,31 +86,35 @@ export default function Hero() {
   const row3Ref = useRef(null);
 
   useEffect(() => {
-    const ctx = gsap.context(() => {
-      // 2) Add the scrubbed horizontal scroll tweens inside Hero's useEffect:
-      const scrollConfig = {
-        trigger: heroRef.current,
-        start: "top top",
-        end: "bottom top",
-        scrub: 0.8,
-      };
+    const mm = gsap.matchMedia();
 
-      // First two words slide LEFT
-      gsap.to(row1Ref.current, {
-        xPercent: -14,
-        ease: "none",
-        scrollTrigger: scrollConfig,
-      }); // speed 2
-      gsap.to(row2Ref.current, {
-        xPercent: -21,
-        ease: "none",
-        scrollTrigger: scrollConfig,
-      }); // speed 3
-      gsap.to(row3Ref.current, {
-        xPercent: 28,
-        ease: "none",
-        scrollTrigger: scrollConfig,
-      }); // speed -4
+    const ctx = gsap.context(() => {
+      mm.add("(min-width: 768px)", () => {
+        const scrollConfig = {
+          trigger: heroRef.current,
+          start: "top top",
+          end: "bottom top",
+          scrub: 0.8,
+        };
+
+        // First two words slide LEFT, third word slides RIGHT
+        gsap.to(row1Ref.current, {
+          xPercent: -14,
+          ease: "none",
+          scrollTrigger: scrollConfig,
+        });
+        gsap.to(row2Ref.current, {
+          xPercent: -21,
+          ease: "none",
+          scrollTrigger: scrollConfig,
+        });
+        gsap.to(row3Ref.current, {
+          xPercent: 28,
+          ease: "none",
+          scrollTrigger: scrollConfig,
+        });
+      });
+
       gsap.fromTo(
         portraitWrapRef.current,
         { scale: 1.07, opacity: 0 },
@@ -135,7 +139,10 @@ export default function Hero() {
       );
     }, heroRef);
 
-    return () => ctx.revert();
+    return () => {
+      mm.revert();
+      ctx.revert();
+    };
   }, []);
 
   return (
@@ -147,7 +154,7 @@ export default function Hero() {
       {/* Centered-left feathered duotone portrait (matches 00:00–00:07) */}
       <div
         ref={portraitWrapRef}
-        className="absolute z-0 bottom-0 left-[6%] md:left-[16%] w-[88vw] md:w-[48vw] h-[90vh] pointer-events-none select-none will-change-transform"
+        className="absolute z-0 top-[10%] md:top-auto md:bottom-0 left-0 lg:left-[16%] w-full md:w-[68vw] lg:w-[48vw] h-[72vh] md:h-[88vh] lg:h-[90vh] pointer-events-none select-none will-change-transform"
       >
         {PORTRAIT_SRC ? (
           <img
@@ -160,16 +167,16 @@ export default function Hero() {
         )}
       </div>
 
-      {/* 3-line asymmetric display typography */}
-      <div className="relative z-10 h-full w-full flex flex-col justify-end px-2 pb-2 md:px-4 md:pb-4">
-        {/* Word 1 + inline off-white subtitle */}
+     {/* 3-line asymmetric display typography */}
+      <div className="relative z-10 h-full w-full flex flex-col justify-end px-4 pb-12 sm:px-6 sm:pb-8 lg:px-4 lg:pb-4">
+        {/* Word 1 + off-white subtitle (stacked above on mobile, inline left on md+) */}
         <div
           ref={row1Ref}
-          className="flex items-center justify-end gap-4 md:gap-8 will-change-transform"
+          className="flex flex-col md:flex-row items-end md:items-center justify-end gap-3 md:gap-8 will-change-transform"
         >
           <p
             ref={taglineRef}
-            className="hero-word text-right text-offwhite text-xs sm:text-sm md:text-lg leading-[1.08] tracking-normal max-w-[180px]"
+            className="hero-word text-right text-offwhite text-sm sm:text-base md:text-lg leading-[1.08] tracking-normal max-w-[180px]"
           >
             PORTFOLIO OF
             <br />
@@ -183,7 +190,7 @@ export default function Hero() {
             triggerOnScroll={false}
             delay={0.15}
             stagger={0.025}
-            className="hero-word text-navy text-[clamp(5rem,17.5vw,24rem)] origin-bottom scale-y-[1.06] select-none"
+            className="hero-word text-navy text-[clamp(3.4rem,16vw,24rem)] origin-bottom scale-y-[1.06] select-none"
           />
         </div>
 
@@ -195,7 +202,7 @@ export default function Hero() {
             triggerOnScroll={false}
             delay={0.28}
             stagger={0.025}
-            className="hero-word text-navy text-[clamp(5rem,17.5vw,24rem)] origin-bottom scale-y-[1.06] select-none"
+            className="hero-word text-navy text-[clamp(3.4rem,16vw,24rem)] origin-bottom scale-y-[1.06] select-none"
           />
         </div>
 
@@ -207,7 +214,7 @@ export default function Hero() {
             triggerOnScroll={false}
             delay={0.4}
             stagger={0.02}
-            className="hero-word text-navy text-[clamp(3.2rem,13.4vw,19rem)] origin-bottom scale-y-[1.1] select-none"
+            className="hero-word text-navy text-[clamp(2.2rem,12.8vw,19rem)] origin-bottom scale-y-[1.1] select-none"
           />
         </div>
       </div>
