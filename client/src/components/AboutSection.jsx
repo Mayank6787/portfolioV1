@@ -66,25 +66,27 @@ export default function AboutSection({ isDarkTheme = false }) {
   }, []);
 
   const headlineColor = isDarkTheme ? "text-vermilion" : "text-navy";
-
-  return (
+return (
     <section
       id="about"
       ref={sectionRef}
-      className="relative z-10 w-full px-6 pt-36 pb-20 md:px-10 md:pt-48 md:pb-24"
+      className="relative z-10 w-full px-5 pt-24 pb-16 sm:px-6 sm:pt-32 lg:px-10 lg:pt-48 lg:pb-24"
     >
-      <div id="about-content" className="max-w-[96rem] mx-auto">
+      <div
+        id="about-content"
+        className="max-w-[96rem] mx-auto text-center lg:text-left"
+      >
         {/* Line 1: L'ESSENTIEL */}
         <h2
           data-bounce-line
-          className={`hero-word text-[clamp(3.2rem,11.5vw,13.5rem)] transition-colors duration-700 ${headlineColor}`}
+          className={`hero-word text-[clamp(2.6rem,11.5vw,13.5rem)] transition-colors duration-700 ${headlineColor}`}
         >
           <BounceWord text="L’ESSENTIEL" origin="100% 0%" />
         </h2>
 
-        {/* Line 2: Off-white paragraph + EST LÀ. */}
-        <div className="mt-5 md:mt-6 flex flex-col lg:flex-row lg:items-end justify-end gap-8 lg:gap-10">
-          <p className="hero-word text-right text-offwhite text-xs sm:text-sm md:text-base lg:text-lg leading-[1.18] tracking-normal max-w-md lg:pb-3">
+        {/* Line 2: On mobile EST LÀ. sits directly under L'ESSENTIEL (order-1), paragraph drops below (order-2) */}
+        <div className="mt-2 sm:mt-4 lg:mt-6 flex flex-col lg:flex-row items-center lg:items-end justify-end gap-8 lg:gap-10">
+          <p className="order-2 lg:order-1 hero-word text-center lg:text-right text-offwhite text-sm sm:text-base lg:text-lg leading-[1.2] tracking-normal max-w-md lg:pb-3">
             CONNUES OU MOINS CONNUES, J&apos;ACCUEILLE
             <br />
             DANS #LVR DES PERSONNALITÉS INSPIRANTES
@@ -94,7 +96,7 @@ export default function AboutSection({ isDarkTheme = false }) {
 
           <div
             data-bounce-line
-            className={`hero-word text-[clamp(3.2rem,11.5vw,13.5rem)] leading-[0.84] whitespace-nowrap transition-colors duration-700 ${headlineColor}`}
+            className={`order-1 lg:order-2 hero-word text-[clamp(2.6rem,11.5vw,13.5rem)] leading-[0.84] whitespace-nowrap transition-colors duration-700 ${headlineColor}`}
           >
             <BounceWord text="EST" origin="100% 0%" />
             <span className="inline-block">&nbsp;</span>
@@ -104,9 +106,9 @@ export default function AboutSection({ isDarkTheme = false }) {
       </div>
 
       {/* Centered vertical hairline divider */}
-      <div className="mt-20 md:mt-28 flex justify-center" aria-hidden="true">
+      <div className="mt-16 sm:mt-20 lg:mt-28 flex justify-center" aria-hidden="true">
         <span
-          className={`block w-px h-28 transition-colors duration-700 ${
+          className={`block w-px h-20 lg:h-28 transition-colors duration-700 ${
             isDarkTheme ? "bg-vermilion" : "bg-navy/70"
           }`}
         />

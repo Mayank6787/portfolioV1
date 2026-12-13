@@ -1,18 +1,22 @@
-import { useEffect, useRef } from 'react';
-import gsap from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import RollButton from './RollButton';
-import { PROJECTS } from '../data/projects';
+import { useEffect, useRef } from "react";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+import RollButton from "./RollButton";
+import { PROJECTS } from "../data/projects";
 
 gsap.registerPlugin(ScrollTrigger);
 
-function ProjectCard({ project, aspectClass = 'aspect-[3/4]', className = '' }) {
+function ProjectCard({
+  project,
+  aspectClass = "aspect-[3/4]",
+  className = "",
+}) {
   return (
     <a
       href={project.url}
       target="_blank"
       rel="noopener noreferrer"
-      className={`group relative block overflow-hidden rounded-2xl bg-navy/40 border border-offwhite/15 ${aspectClass} ${className}`}
+      className={`group relative block overflow-hidden rounded-[28px] bg-navy/40 border border-offwhite/15 ${aspectClass} ${className}`}
     >
       {/* Background image or duotone editorial placeholder */}
       {project.image ? (
@@ -25,7 +29,7 @@ function ProjectCard({ project, aspectClass = 'aspect-[3/4]', className = '' }) 
         <div
           className="w-full h-full transition-transform duration-700 ease-out group-hover:scale-105"
           style={{
-           background: `radial-gradient(circle at 30% 25%, rgba(251,87,36,0.32), ${project.accent} 70%)`,
+            background: `radial-gradient(circle at 30% 25%, rgba(251,87,36,0.32), ${project.accent} 70%)`,
           }}
         />
       )}
@@ -39,7 +43,13 @@ function ProjectCard({ project, aspectClass = 'aspect-[3/4]', className = '' }) 
           {project.id}
         </span>
         <span className="flex h-10 w-10 items-center justify-center rounded-full bg-vermilion text-offwhite transition-transform duration-300 ease-out group-hover:scale-110">
-          <svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+          <svg
+            width="14"
+            height="14"
+            viewBox="0 0 16 16"
+            fill="currentColor"
+            aria-hidden="true"
+          >
             <path d="M4 3l9 5-9 5V3z" />
           </svg>
         </span>
@@ -47,7 +57,7 @@ function ProjectCard({ project, aspectClass = 'aspect-[3/4]', className = '' }) 
 
       {/* Bottom editorial title & role */}
       <div className="absolute bottom-5 left-5 right-5 text-right">
-        <h3 className="font-display uppercase text-offwhite text-3xl sm:text-4xl md:text-5xl leading-[0.9] tracking-tight">
+        <h3 className="hero-word text-offwhite text-3xl sm:text-4xl lg:text-5xl leading-[0.9]">
           {project.title}
         </h3>
         <p className="mt-1.5 text-[11px] md:text-xs uppercase tracking-widest text-offwhite/80">
@@ -58,34 +68,36 @@ function ProjectCard({ project, aspectClass = 'aspect-[3/4]', className = '' }) 
   );
 }
 
-export default function ProjectList() {
+export default function ProjectList({ isDarkTheme = false }) {
   const sectionRef = useRef(null);
 
   useEffect(() => {
-    const ctx = gsap.context(() => {
-      gsap.to('.parallax-slow', {
-        y: -40,
-        ease: 'none',
-        scrollTrigger: {
-          trigger: sectionRef.current,
-          start: 'top bottom',
-          end: 'bottom top',
-          scrub: 1,
-        },
-      });
-      gsap.to('.parallax-fast', {
-        y: -95,
-        ease: 'none',
-        scrollTrigger: {
-          trigger: sectionRef.current,
-          start: 'top bottom',
-          end: 'bottom top',
-          scrub: 1,
-        },
-      });
-    }, sectionRef);
+    const mm = gsap.matchMedia();
 
-    return () => ctx.revert();
+    mm.add("(min-width: 1024px)", () => {
+      gsap.to(".parallax-slow", {
+        y: -40,
+        ease: "none",
+        scrollTrigger: {
+          trigger: sectionRef.current,
+          start: "top bottom",
+          end: "bottom top",
+          scrub: 1,
+        },
+      });
+      gsap.to(".parallax-fast", {
+        y: -95,
+        ease: "none",
+        scrollTrigger: {
+          trigger: sectionRef.current,
+          start: "top bottom",
+          end: "bottom top",
+          scrub: 1,
+        },
+      });
+    });
+
+    return () => mm.revert();
   }, []);
 
   const [first, second, ...rest] = PROJECTS;
@@ -94,11 +106,15 @@ export default function ProjectList() {
     <section
       id="projects"
       ref={sectionRef}
-      className="relative w-full px-6 py-28 md:px-10 md:py-36"
+      className="relative z-10 w-full px-4 py-20 sm:px-6 sm:py-24 lg:px-10 lg:py-36"
     >
-      {/* Top-right pill CTA (matches "TOUS LES ÉPISODES" at 00:10) */}
-      <div className="flex justify-end mb-12 md:mb-16">
-        <RollButton href="https://github.com" target="_blank" darkSurface>
+      {/* Top-right pill CTA */}
+      <div className="flex justify-end mb-8 sm:mb-12 lg:mb-16">
+        <RollButton
+          href="https://github.com"
+          target="_blank"
+          darkSurface={isDarkTheme}
+        >
           ALL PROJECTS
         </RollButton>
       </div>
@@ -120,7 +136,10 @@ export default function ProjectList() {
       {/* Row 2: 3-column editorial grid */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8">
         {rest.map((project, idx) => (
-          <div key={project.id} className={idx % 2 === 1 ? 'parallax-fast' : 'parallax-slow'}>
+          <div
+            key={project.id}
+            className={idx % 2 === 1 ? "parallax-fast" : "parallax-slow"}
+          >
             <ProjectCard project={project} aspectClass="aspect-[4/5]" />
           </div>
         ))}

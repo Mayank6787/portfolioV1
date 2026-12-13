@@ -16,6 +16,7 @@ export default function RollButton({
   disabled = false,
   borderless = false,
   darkSurface = false,
+  mobileFilled = false, 
   className = "",
   target,
   rel,
@@ -58,35 +59,42 @@ export default function RollButton({
   };
 
 const handleLeave = () => {
-  if (disabled) return;
-  gsap.killTweensOf([pillRef.current, topTextRef.current, bottomTextRef.current]);
+    if (disabled) return;
+    gsap.killTweensOf([pillRef.current, topTextRef.current, bottomTextRef.current]);
 
-  gsap.to(pillRef.current, {
-    backgroundColor: 'transparent',
-    color: restingColor,
-    duration: 0.35,
-    ease: 'power3.out',
-    onComplete: () => {
-      gsap.set(pillRef.current, { clearProps: 'color,backgroundColor' });
-    },
-  });
+    const isMobileSolid =
+      mobileFilled && !darkSurface && window.innerWidth < 640;
 
-  gsap.to([topTextRef.current, bottomTextRef.current], {
-    yPercent: 0,
-    duration: 0.35,
-    ease: 'power3.out',
-  });
-};
+    gsap.to(pillRef.current, {
+      backgroundColor: isMobileSolid ? "#11223E" : "transparent",
+      color: isMobileSolid ? "#FB5724" : restingColor,
+      duration: 0.35,
+      ease: "power3.out",
+      onComplete: () => {
+        gsap.set(pillRef.current, { clearProps: "color,backgroundColor" });
+      },
+    });
 
-  const sharedClasses = [
-    "inline-flex items-center justify-center rounded-full transition-[border-color,color] duration-500",
+    gsap.to([topTextRef.current, bottomTextRef.current], {
+      yPercent: 0,
+      duration: 0.35,
+      ease: "power3.out",
+    });
+  };
+
+ const sharedClasses = [
+    "inline-flex items-center justify-center rounded-full transition-[border-color,color,background-color] duration-500",
     borderless
       ? "border border-transparent px-3 py-2"
       : darkSurface
         ? "border border-vermilion px-5 py-2"
         : "border border-navy px-5 py-2",
-    darkSurface ? "text-vermilion" : "text-navy",
-    "bg-transparent text-xs md:text-[13px] font-medium uppercase tracking-widest",
+    darkSurface
+      ? "bg-transparent text-vermilion"
+      : mobileFilled
+        ? "bg-navy text-vermilion sm:bg-transparent sm:text-navy"
+        : "bg-transparent text-navy",
+    "text-xs md:text-[13px] font-medium uppercase tracking-widest",
     "cursor-pointer select-none focus:outline-none",
     disabled ? "opacity-50 pointer-events-none" : "",
     className,
