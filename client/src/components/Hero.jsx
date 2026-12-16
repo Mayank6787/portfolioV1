@@ -7,7 +7,7 @@ import SplitTextReveal from "./SplitTextReveal";
  * placed inside client/public/portrait.jpg.
  */
 const PORTRAIT_SRC =
-  "https://www.jeanrottner.com/wp-content/uploads/2023/08/les-vraies-rencontres-jean-rottner.jpg";
+  "/portrait.png";
 
 /**
  * Built-in high-contrast editorial monochrome SVG composition so the
