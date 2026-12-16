@@ -182,7 +182,7 @@ export default function Hero() {
             <br />
             FULL-STACK
             <br />
-            [YOUR NAME]
+            MAYANK SINGH
           </p>
           <SplitTextReveal
             as="span"
