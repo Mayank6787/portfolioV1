@@ -76,31 +76,29 @@ return (
         id="about-content"
         className="max-w-[96rem] mx-auto text-center lg:text-left"
       >
-        {/* Line 1: L'ESSENTIEL */}
+        {/* Line 1: ABOUT */}
         <h2
           data-bounce-line
           className={`hero-word text-[clamp(2.6rem,11.5vw,13.5rem)] transition-colors duration-700 ${headlineColor}`}
         >
-          <BounceWord text="L’ESSENTIEL" origin="100% 0%" />
+          <BounceWord text="ABOUT" origin="100% 0%" />
         </h2>
 
         {/* Line 2: On mobile EST LÀ. sits directly under L'ESSENTIEL (order-1), paragraph drops below (order-2) */}
         <div className="mt-2 sm:mt-4 lg:mt-6 flex flex-col lg:flex-row items-center lg:items-end justify-end gap-8 lg:gap-10">
-          <p className="order-2 lg:order-1 hero-word text-center lg:text-right text-offwhite text-sm sm:text-base lg:text-lg leading-[1.2] tracking-normal max-w-md lg:pb-3">
-            CONNUES OU MOINS CONNUES, J&apos;ACCUEILLE
-            <br />
-            DANS #LVR DES PERSONNALITÉS INSPIRANTES
-            <br />
-            QUI ONT UN PARCOURS HORS DU COMMUN.
+          <p className="order-2 lg:order-1 hero-word text-center lg:text-right text-offwhite text-xs sm:text-sm lg:text-base leading-[1.22] tracking-normal max-w-lg lg:pb-3">
+            SOFTWARE ENGINEER AT COGNIZANT (INTERN TO PROGRAMMER ANALYST),
+            SPECIALIZING IN C#, ASP.NET CORE MICROSERVICES, AWS SERVERLESS,
+            AND FULL-STACK MERN. PROVEN OWNERSHIP OF GLOBAL QSR BACKENDS
+            (PIZZA HUT, KFC), FAULT-TOLERANT WORKFLOWS, AND API INTEGRATIONS.
           </p>
 
           <div
             data-bounce-line
             className={`order-1 lg:order-2 hero-word text-[clamp(2.6rem,11.5vw,13.5rem)] leading-[0.84] whitespace-nowrap transition-colors duration-700 ${headlineColor}`}
           >
-            <BounceWord text="EST" origin="100% 0%" />
-            <span className="inline-block">&nbsp;</span>
-            <BounceWord text="LÀ." origin="0% 100%" />
+            <BounceWord text="M" origin="100% 0%" />
+            <BounceWord text="E" origin="0% 100%" />
           </div>
         </div>
       </div>

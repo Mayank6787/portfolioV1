@@ -7,7 +7,7 @@ import SplitTextReveal from "./SplitTextReveal";
  * placed inside client/public/portrait.jpg.
  */
 const PORTRAIT_SRC =
-  "https://www.jeanrottner.com/wp-content/uploads/2023/08/les-vraies-rencontres-jean-rottner.jpg";
+  "/portrait.jpg";
 
 /**
  * Built-in high-contrast editorial monochrome SVG composition so the
@@ -152,15 +152,15 @@ export default function Hero() {
       className="relative min-h-screen h-[100svh] w-full overflow-hidden"
     >
       {/* Centered-left feathered duotone portrait (matches 00:00–00:07) */}
-      <div
+     <div
         ref={portraitWrapRef}
-        className="absolute z-0 top-[10%] md:top-auto md:bottom-0 left-0 lg:left-[16%] w-full md:w-[68vw] lg:w-[48vw] h-[72vh] md:h-[88vh] lg:h-[90vh] pointer-events-none select-none will-change-transform"
+        className="absolute z-0 top-[10%] md:top-auto md:bottom-0 left-0 lg:left-[8%] w-full md:w-[78vw] lg:w-[60vw] h-[72vh] md:h-[88vh] lg:h-[92vh] pointer-events-none select-none will-change-transform"
       >
         {PORTRAIT_SRC ? (
           <img
             src={PORTRAIT_SRC}
             alt="Editorial portrait"
-            className="w-full h-full object-cover object-top hero-portrait-fade"
+            className="w-full h-full object-cover object-[38%_top] lg:object-[36%_top] hero-portrait-fade"
           />
         ) : (
           <EditorialPortraitFallback />
@@ -182,7 +182,7 @@ export default function Hero() {
             <br />
             FULL-STACK
             <br />
-            [YOUR NAME]
+            MAYANK SINGH
           </p>
           <SplitTextReveal
             as="span"
