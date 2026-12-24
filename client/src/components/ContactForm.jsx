@@ -1,16 +1,16 @@
-import { useEffect, useRef, useState } from 'react';
-import axios from 'axios';
-import gsap from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import RollButton from './RollButton';
+import { useEffect, useRef, useState } from "react";
+import axios from "axios";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+import RollButton from "./RollButton";
 
 gsap.registerPlugin(ScrollTrigger);
 
-const INITIAL_FORM = { name: '', email: '', message: '' };
+const INITIAL_FORM = { name: "", email: "", message: "" };
 
-function BlurHeadline({ lines, className = '' }) {
+function BlurHeadline({ lines, className = "" }) {
   return (
-    <h2 className={className} aria-label={lines.join(' ')}>
+    <h2 className={className} aria-label={lines.join(" ")}>
       {lines.map((line, lineIdx) => (
         <span key={lineIdx} className="block" aria-hidden="true">
           {Array.from(line).map((char, charIdx) => (
@@ -18,7 +18,7 @@ function BlurHeadline({ lines, className = '' }) {
               key={`${lineIdx}-${charIdx}`}
               className="contact-blur-char inline-block will-change-[transform,filter,opacity]"
             >
-              {char === ' ' ? '\u00A0' : char}
+              {char === " " ? "\u00A0" : char}
             </span>
           ))}
         </span>
@@ -31,70 +31,70 @@ export default function ContactForm() {
   const sectionRef = useRef(null);
   const [formData, setFormData] = useState(INITIAL_FORM);
   const [fieldErrors, setFieldErrors] = useState({});
-  const [status, setStatus] = useState({ type: 'idle', message: '' });
+  const [status, setStatus] = useState({ type: "idle", message: "" });
 
   useEffect(() => {
     const el = sectionRef.current;
     if (!el) return undefined;
 
     const prefersReducedMotion = window.matchMedia(
-      '(prefers-reduced-motion: reduce)'
+      "(prefers-reduced-motion: reduce)",
     ).matches;
     if (prefersReducedMotion) return undefined;
 
     const ctx = gsap.context(() => {
-      const chars = el.querySelectorAll('.contact-blur-char');
-      const items = el.querySelectorAll('.contact-blur-item');
+      const chars = el.querySelectorAll(".contact-blur-char");
+      const items = el.querySelectorAll(".contact-blur-item");
 
       // Per-character blur-to-sharp reveal (inspired by jeanrottner.com data-effect-blur)
       gsap.fromTo(
         chars,
         {
-          filter: 'blur(12px)',
+          filter: "blur(12px)",
           opacity: 0,
           y: 22,
           scale: 0.88,
           rotate: -3,
         },
         {
-          filter: 'blur(0px)',
+          filter: "blur(0px)",
           opacity: 1,
           y: 0,
           scale: 1,
           rotate: 0,
           duration: 0.9,
           stagger: 0.03,
-          ease: 'power3.out',
+          ease: "power3.out",
           scrollTrigger: {
             trigger: el,
-            start: 'top 80%',
+            start: "top 80%",
             once: true,
           },
-        }
+        },
       );
 
       // Gentle blur-fade nudge for subtitle & form inputs
       gsap.fromTo(
         items,
         {
-          filter: 'blur(8px)',
+          filter: "blur(8px)",
           opacity: 0,
           y: 18,
         },
         {
-          filter: 'blur(0px)',
+          filter: "blur(0px)",
           opacity: 1,
           y: 0,
           duration: 0.85,
           stagger: 0.1,
           delay: 0.15,
-          ease: 'power3.out',
+          ease: "power3.out",
           scrollTrigger: {
             trigger: el,
-            start: 'top 78%',
+            start: "top 78%",
             once: true,
           },
-        }
+        },
       );
     }, sectionRef);
 
@@ -105,20 +105,22 @@ export default function ContactForm() {
     const { name, value } = event.target;
     setFormData((prev) => ({ ...prev, [name]: value }));
     if (fieldErrors[name]) {
-      setFieldErrors((prev) => ({ ...prev, [name]: '' }));
+      setFieldErrors((prev) => ({ ...prev, [name]: "" }));
     }
   };
 
   const handleSubmit = async (event) => {
     event.preventDefault();
-    setStatus({ type: 'loading', message: '' });
+    setStatus({ type: "loading", message: "" });
     setFieldErrors({});
 
     try {
-      const { data } = await axios.post('/api/contact', formData);
+      const API_BASE = import.meta.env.VITE_API_URL || "";
+      const { data } = await axios.post(`${API_BASE}/api/contact`, formData);
       setStatus({
-        type: 'success',
-        message: data.message || 'Message received. Thank you for reaching out.',
+        type: "success",
+        message:
+          data.message || "Message received. Thank you for reaching out.",
       });
       setFormData(INITIAL_FORM);
     } catch (error) {
@@ -127,16 +129,16 @@ export default function ContactForm() {
         setFieldErrors(responseData.errors);
       }
       setStatus({
-        type: 'error',
+        type: "error",
         message:
           responseData?.message ||
-          'Something went wrong while sending your message. Please try again.',
+          "Something went wrong while sending your message. Please try again.",
       });
     }
   };
 
   const inputBase =
-    'w-full bg-transparent border border-navy px-4 py-3.5 text-sm md:text-base text-navy placeholder:text-navy/55 focus:outline-none focus:bg-navy/[0.04] transition-colors';
+    "w-full bg-transparent border border-navy px-4 py-3.5 text-sm md:text-base text-navy placeholder:text-navy/55 focus:outline-none focus:bg-navy/[0.04] transition-colors";
 
   return (
     <section
@@ -151,16 +153,21 @@ export default function ContactForm() {
           </span>
 
           <BlurHeadline
-            lines={['START A', 'CONVERSATION']}
+            lines={["START A", "CONVERSATION"]}
             className="hero-word text-navy text-[clamp(2.8rem,6.2vw,6.2rem)] leading-[0.9] mb-8"
           />
 
           <p className="contact-blur-item font-serif italic text-2xl md:text-3xl text-offwhite leading-snug max-w-md">
-            Have a project in mind, a role to discuss, or simply want to say hello?
+            Have a project in mind, a role to discuss, or simply want to say
+            hello?
           </p>
         </div>
 
-        <form onSubmit={handleSubmit} noValidate className="lg:col-span-7 space-y-6">
+        <form
+          onSubmit={handleSubmit}
+          noValidate
+          className="lg:col-span-7 space-y-6"
+        >
           <div className="contact-blur-item">
             <label
               htmlFor="contact-name"
@@ -237,9 +244,9 @@ export default function ContactForm() {
             <div
               role="status"
               className={`border px-4 py-3 text-xs md:text-sm uppercase tracking-wider ${
-                status.type === 'success'
-                  ? 'border-navy bg-navy text-offwhite'
-                  : 'border-navy bg-offwhite/15 text-navy'
+                status.type === "success"
+                  ? "border-navy bg-navy text-offwhite"
+                  : "border-navy bg-offwhite/15 text-navy"
               }`}
             >
               {status.message}
@@ -249,10 +256,10 @@ export default function ContactForm() {
           <div className="contact-blur-item pt-2">
             <RollButton
               type="submit"
-              disabled={status.type === 'loading'}
+              disabled={status.type === "loading"}
               className="px-8 py-3"
             >
-              {status.type === 'loading' ? 'SENDING...' : 'SEND MESSAGE'}
+              {status.type === "loading" ? "SENDING..." : "SEND MESSAGE"}
             </RollButton>
           </div>
         </form>
