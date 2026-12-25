@@ -2,6 +2,7 @@ import { useEffect, useRef } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import RollButton from './RollButton';
+import { scrollToTarget } from '../hooks/useLenis';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -203,6 +204,11 @@ export default function Footer() {
             <RollButton
               key={link.label}
               href={link.href}
+              glass
+              onClick={(e) => {
+                e.preventDefault();
+                scrollToTarget(link.href);
+              }}
               className="px-4 py-2 text-[11px] sm:text-xs"
             >
               {link.label}

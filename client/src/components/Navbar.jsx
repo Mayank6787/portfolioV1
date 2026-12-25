@@ -27,21 +27,66 @@ export default function Navbar({ isDarkTheme = false, isMidScroll = false }) {
   return (
     <header className="fixed top-4 left-4 right-4 sm:right-auto sm:top-6 sm:left-6 md:top-8 md:left-10 z-50">
       {/* Optical liquid-glass refraction filter (warps elements behind the pills) */}
+      {/* True iOS 26 convex-bevel Liquid Glass lens filter */}
       <svg className="absolute w-0 h-0 pointer-events-none" aria-hidden="true">
         <defs>
-          <filter id="liquid-glass" x="-10%" y="-10%" width="120%" height="120%">
-            <feTurbulence
-              type="fractalNoise"
-              baseFrequency="0.014 0.032"
-              numOctaves="2"
-              seed="4"
-              result="noise"
+          <filter
+            id="liquid-glass"
+            x="0%"
+            y="0%"
+            width="100%"
+            height="100%"
+            colorInterpolationFilters="sRGB"
+          >
+            {/* Horizontal left/right curved edge refraction */}
+            <feImage
+              result="xBevel"
+              preserveAspectRatio="none"
+              href={`data:image/svg+xml,${encodeURIComponent(
+                `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" preserveAspectRatio="none">
+                  <defs>
+                    <linearGradient id="gx" x1="0%" y1="0%" x2="100%" y2="0%">
+                      <stop offset="0%" stop-color="#ff8080"/>
+                      <stop offset="22%" stop-color="#808080"/>
+                      <stop offset="78%" stop-color="#808080"/>
+                      <stop offset="100%" stop-color="#008080"/>
+                    </linearGradient>
+                  </defs>
+                  <rect width="100" height="100" fill="url(#gx)"/>
+                </svg>`
+              )}`}
             />
-            <feGaussianBlur in="noise" stdDeviation="3" result="smoothMap" />
             <feDisplacementMap
               in="SourceGraphic"
-              in2="smoothMap"
-              scale="16"
+              in2="xBevel"
+              scale="18"
+              xChannelSelector="R"
+              yChannelSelector="G"
+              result="dispX"
+            />
+
+            {/* Vertical top/bottom curved edge refraction (creates the stretched letter edge) */}
+            <feImage
+              result="yBevel"
+              preserveAspectRatio="none"
+              href={`data:image/svg+xml,${encodeURIComponent(
+                `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" preserveAspectRatio="none">
+                  <defs>
+                    <linearGradient id="gy" x1="0%" y1="0%" x2="0%" y2="100%">
+                      <stop offset="0%" stop-color="#80ff80"/>
+                      <stop offset="30%" stop-color="#808080"/>
+                      <stop offset="70%" stop-color="#808080"/>
+                      <stop offset="100%" stop-color="#800080"/>
+                    </linearGradient>
+                  </defs>
+                  <rect width="100" height="100" fill="url(#gy)"/>
+                </svg>`
+              )}`}
+            />
+            <feDisplacementMap
+              in="dispX"
+              in2="yBevel"
+              scale="24"
               xChannelSelector="R"
               yChannelSelector="G"
             />
