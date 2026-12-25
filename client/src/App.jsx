@@ -10,6 +10,7 @@ import AboutSection from "./components/AboutSection";
 import ContactForm from "./components/ContactForm";
 import Footer from "./components/Footer";
 import NoiseCanvas from "./components/NoiseCanvas";
+import ExperienceSection from './components/ExperienceSection';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -19,6 +20,7 @@ function HomePage({ isDarkTheme }) {
       <Hero />
       <ProjectList isDarkTheme={isDarkTheme} />
       <AboutSection isDarkTheme={isDarkTheme} />
+      <ExperienceSection />
       <ContactForm />
     </main>
   );

@@ -3,9 +3,10 @@ import RollButton from "./RollButton";
 import { scrollToTarget } from "../hooks/useLenis";
 
 const NAV_ITEMS = [
-  { label: "PROJECTS", target: "#projects" },
-  { label: "ABOUT", target: "#about" },
-  { label: "CONTACT", target: "#contact" },
+  { label: 'PROJECTS', target: '#projects' },
+  { label: 'ABOUT', target: '#about' },
+  { label: 'EXPERIENCE', target: '#experience' },
+  { label: 'CONTACT', target: '#contact' },
 ];
 
 export default function Navbar({ isDarkTheme = false, isMidScroll = false }) {

@@ -39,6 +39,7 @@ const PLATFORM_PILLS = [
 const FOOTER_LINKS = [
   { label: 'PROJECTS', href: '#projects' },
   { label: 'ABOUT', href: '#about' },
+  { label: 'EXPERIENCE', href: '#experience' },
   { label: 'CONTACT', href: '#contact' },
 ];
 
