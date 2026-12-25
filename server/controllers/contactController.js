@@ -1,5 +1,5 @@
 import { Contact } from "../models/Contact.js";
-import { sendConfirmationEmail } from "../utils/sendConfirmationEmail.js";
+import { sendConfirmationEmail, sendOwnerNotificationEmail} from "../utils/sendConfirmationEmail.js";
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 /**
@@ -51,8 +51,20 @@ export const submitContact = async (req, res, next) => {
     });
 
     // Send confirmation email without failing the request if email delivery errors
-    sendConfirmationEmail({ name: rawName, email: rawEmail }).catch((err) => {
-      console.error("[Email Error]", err.message);
+// Send visitor confirmation + owner alert in parallel without blocking the response
+    Promise.allSettled([
+      sendConfirmationEmail({ name: rawName, email: rawEmail }),
+      sendOwnerNotificationEmail({
+        name: rawName,
+        email: rawEmail,
+        message: rawMessage,
+      }),
+    ]).then((results) => {
+      results.forEach((res) => {
+        if (res.status === 'rejected') {
+          console.error('[Email Error]', res.reason?.message || res.reason);
+        }
+      });
     });
 
     return res.status(201).json({
