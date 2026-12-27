@@ -1,4 +1,5 @@
 import { useEffect, useRef } from 'react';
+import { useLocation, useNavigate } from 'react-router-dom';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import RollButton from './RollButton';
@@ -37,10 +38,9 @@ const PLATFORM_PILLS = [
 ];
 
 const FOOTER_LINKS = [
-  { label: 'PROJECTS', href: '#projects' },
-  { label: 'ABOUT', href: '#about' },
-  { label: 'EXPERIENCE', href: '#experience' },
-  { label: 'CONTACT', href: '#contact' },
+  { label: 'PROJECTS', target: '#projects' },
+  { label: 'CAREER', to: '/career' },
+  { label: 'CONTACT', target: '#contact' },
 ];
 
 function OvalRollButton({ label, href, icon }) {
@@ -96,7 +96,19 @@ function OvalRollButton({ label, href, icon }) {
 
 export default function Footer() {
   const footerRef = useRef(null);
+  const location = useLocation();
+  const navigate = useNavigate();
   const headlineLines = ["LET'S BUILD SOMETHING", 'WORTH REMEMBERING'];
+
+  const handleFooterNav = (event, target) => {
+    event.preventDefault();
+    if (location.pathname !== '/') {
+      navigate('/');
+      setTimeout(() => scrollToTarget(target), 150);
+      return;
+    }
+    scrollToTarget(target);
+  };
 
   useEffect(() => {
     const el = footerRef.current;
@@ -111,7 +123,6 @@ export default function Footer() {
       const chars = el.querySelectorAll('.footer-blur-char');
       const ovals = el.querySelectorAll('.footer-oval');
 
-   // Slower scrubbed wave-blur reveal
       gsap.fromTo(
         chars,
         {
@@ -133,13 +144,12 @@ export default function Footer() {
           scrollTrigger: {
             trigger: '.footer-blur-heading',
             start: 'top 95%',
-            end: 'top 43%', // Longer scroll travel -> slower unblur
-            scrub: 1.8,     // Heavy smooth inertia
+            end: 'bottom 95%',
+            scrub: 1.5,
           },
         }
       );
 
-      // Slower entrance for the 3 Navy ovals
       gsap.fromTo(
         ovals,
         { y: 32, opacity: 0 },
@@ -159,14 +169,13 @@ export default function Footer() {
     }, footerRef);
 
     return () => ctx.revert();
-  }, []);
+  }, [location.pathname]);
 
   return (
     <footer
       ref={footerRef}
       className="relative z-10 w-full px-5 pt-10 pb-8 sm:px-6 sm:pt-12 sm:pb-10 md:px-10 md:pt-16 md:pb-12"
     >
-      {/* Centered blur-reveal CTA headline + 3 elliptical Navy buttons */}
       <div className="max-w-5xl mx-auto text-center mb-16 sm:mb-24 md:mb-32">
         <h2
           className="footer-blur-heading hero-word text-navy text-3xl sm:text-5xl md:text-6xl leading-[0.95] mb-10 sm:mb-12"
@@ -198,23 +207,30 @@ export default function Footer() {
         </div>
       </div>
 
-      {/* Bottom editorial bar: centered on mobile, split left/right on sm+ */}
       <div className="flex flex-col sm:flex-row items-center sm:items-end justify-between gap-6">
         <div className="flex flex-wrap items-center justify-center sm:justify-start gap-2 sm:gap-2.5">
-          {FOOTER_LINKS.map((link) => (
-            <RollButton
-              key={link.label}
-              href={link.href}
-              glass
-              onClick={(e) => {
-                e.preventDefault();
-                scrollToTarget(link.href);
-              }}
-              className="px-4 py-2 text-[11px] sm:text-xs"
-            >
-              {link.label}
-            </RollButton>
-          ))}
+          {FOOTER_LINKS.map((link) =>
+            link.to ? (
+              <RollButton
+                key={link.label}
+                to={link.to}
+                glass
+                className="px-4 py-2 text-[11px] sm:text-xs"
+              >
+                {link.label}
+              </RollButton>
+            ) : (
+              <RollButton
+                key={link.label}
+                href={link.target}
+                glass
+                onClick={(e) => handleFooterNav(e, link.target)}
+                className="px-4 py-2 text-[11px] sm:text-xs"
+              >
+                {link.label}
+              </RollButton>
+            )
+          )}
         </div>
 
         <div className="hero-word text-navy text-sm leading-[0.9] text-center sm:text-right select-none">

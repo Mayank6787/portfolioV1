@@ -3,13 +3,12 @@ import RollButton from "./RollButton";
 import { scrollToTarget } from "../hooks/useLenis";
 
 const NAV_ITEMS = [
-  { label: 'PROJECTS', target: '#projects' },
-  { label: 'ABOUT', target: '#about' },
-  { label: 'EXPERIENCE', target: '#experience' },
-  { label: 'CONTACT', target: '#contact' },
+  { label: "PROJECTS", target: "#projects" },
+  { label: "CAREER", to: "/career" },
+  { label: "CONTACT", target: "#contact" },
 ];
 
-export default function Navbar({ isDarkTheme = false, isMidScroll = false }) {
+export default function Navbar({ isDarkTheme = false }) {
   const location = useLocation();
   const navigate = useNavigate();
 
@@ -18,16 +17,20 @@ export default function Navbar({ isDarkTheme = false, isMidScroll = false }) {
 
     if (location.pathname !== "/") {
       navigate("/");
-      setTimeout(() => scrollToTarget(target), 120);
+      setTimeout(() => scrollToTarget(target), 150);
       return;
     }
 
     scrollToTarget(target);
   };
 
+  const items =
+    location.pathname !== "/"
+      ? [{ label: "HOME", to: "/" }, ...NAV_ITEMS]
+      : NAV_ITEMS;
+
   return (
     <header className="fixed top-4 left-4 right-4 sm:right-auto sm:top-6 sm:left-6 md:top-8 md:left-10 z-50">
-      {/* Optical liquid-glass refraction filter (warps elements behind the pills) */}
       {/* True iOS 26 convex-bevel Liquid Glass lens filter */}
       <svg className="absolute w-0 h-0 pointer-events-none" aria-hidden="true">
         <defs>
@@ -39,7 +42,6 @@ export default function Navbar({ isDarkTheme = false, isMidScroll = false }) {
             height="100%"
             colorInterpolationFilters="sRGB"
           >
-            {/* Horizontal left/right curved edge refraction */}
             <feImage
               result="xBevel"
               preserveAspectRatio="none"
@@ -65,8 +67,6 @@ export default function Navbar({ isDarkTheme = false, isMidScroll = false }) {
               yChannelSelector="G"
               result="dispX"
             />
-
-            {/* Vertical top/bottom curved edge refraction (creates the stretched letter edge) */}
             <feImage
               result="yBevel"
               preserveAspectRatio="none"
@@ -97,21 +97,32 @@ export default function Navbar({ isDarkTheme = false, isMidScroll = false }) {
 
       <nav
         aria-label="Primary navigation"
-        className="flex items-center justify-between sm:justify-start gap-2 sm:gap-2.5"
+        className="flex flex-wrap items-center justify-center sm:justify-start gap-2 sm:gap-2.5"
       >
-        {NAV_ITEMS.map((item) => (
-          <RollButton
-            key={item.label}
-            href={item.target}
-            onClick={(e) => handleNavClick(e, item.target)}
-            darkSurface={isDarkTheme}
-            mobileFilled={!isDarkTheme}
-            glass
-            className="px-3.5 py-2 sm:px-5 text-[11px] sm:text-xs md:text-[13px]"
-          >
-            {item.label}
-          </RollButton>
-        ))}
+        {items.map((item) =>
+          item.to ? (
+            <RollButton
+              key={item.label}
+              to={item.to}
+              darkSurface={isDarkTheme}
+              glass
+              className="px-3.5 py-2 sm:px-5 text-[11px] sm:text-xs md:text-[13px]"
+            >
+              {item.label}
+            </RollButton>
+          ) : (
+            <RollButton
+              key={item.label}
+              href={item.target}
+              onClick={(e) => handleNavClick(e, item.target)}
+              darkSurface={isDarkTheme}
+              glass
+              className="px-3.5 py-2 sm:px-5 text-[11px] sm:text-xs md:text-[13px]"
+            >
+              {item.label}
+            </RollButton>
+          )
+        )}
       </nav>
     </header>
   );

@@ -111,7 +111,7 @@ export default function ProjectList({ isDarkTheme = false }) {
       {/* Top-right pill CTA */}
       <div className="flex justify-end mb-8 sm:mb-12 lg:mb-16">
         <RollButton
-          href="https://github.com"
+          href="https://github.com/Mayank6787"
           target="_blank"
           darkSurface={isDarkTheme}
         >

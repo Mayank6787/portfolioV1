@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Routes, Route } from "react-router-dom";
+import { Routes, Route, useLocation } from "react-router-dom";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useLenis } from "./hooks/useLenis";
@@ -7,10 +7,10 @@ import Navbar from "./components/Navbar";
 import Hero from "./components/Hero";
 import ProjectList from "./components/ProjectList";
 import AboutSection from "./components/AboutSection";
+import ExperienceSection from "./components/ExperienceSection";
 import ContactForm from "./components/ContactForm";
 import Footer from "./components/Footer";
 import NoiseCanvas from "./components/NoiseCanvas";
-import ExperienceSection from './components/ExperienceSection';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -19,9 +19,16 @@ function HomePage({ isDarkTheme }) {
     <main>
       <Hero />
       <ProjectList isDarkTheme={isDarkTheme} />
-      <AboutSection isDarkTheme={isDarkTheme} />
-      <ExperienceSection />
       <ContactForm />
+    </main>
+  );
+}
+
+function CareerPage() {
+  return (
+    <main className="pt-12 md:pt-16 min-h-[85vh]">
+      <AboutSection isDarkTheme={false} animateOnMount />
+      <ExperienceSection />
     </main>
   );
 }
@@ -36,16 +43,27 @@ function ContactPage() {
 
 export default function App() {
   useLenis();
+  const location = useLocation();
   const [isDarkTheme, setIsDarkTheme] = useState(false);
 
   useEffect(() => {
+    if (window.__lenis) {
+      window.__lenis.scrollTo(0, { immediate: true });
+    } else {
+      window.scrollTo(0, 0);
+    }
+
+    setIsDarkTheme(false);
+
+    if (location.pathname !== "/") return undefined;
+
     const ctx = gsap.context(() => {
-      // Flip to Deep Navy (#11223E) ONLY when #hero (all 3 words) has fully exited the top
+      // Flip to Deep Navy (#11223E) after #hero exits, back to Vermilion (#FB5724) as #contact enters
       ScrollTrigger.create({
         trigger: "#hero",
         start: "bottom top",
-        endTrigger: "#about-content",
-        end: "top 15%",
+        endTrigger: "#contact",
+        end: "top 65%",
         onEnter: () => setIsDarkTheme(true),
         onLeave: () => setIsDarkTheme(false),
         onEnterBack: () => setIsDarkTheme(true),
@@ -53,8 +71,9 @@ export default function App() {
       });
     });
 
+    ScrollTrigger.refresh();
     return () => ctx.revert();
-  }, []);
+  }, [location.pathname]);
 
   return (
     <div
@@ -67,6 +86,7 @@ export default function App() {
       <Navbar isDarkTheme={isDarkTheme} />
       <Routes>
         <Route path="/" element={<HomePage isDarkTheme={isDarkTheme} />} />
+        <Route path="/career" element={<CareerPage />} />
         <Route path="/contact" element={<ContactPage />} />
       </Routes>
       <Footer />

@@ -24,7 +24,10 @@ function BounceWord({ text, origin = "100% 0%", className = "" }) {
   );
 }
 
-export default function AboutSection({ isDarkTheme = false }) {
+export default function AboutSection({
+  isDarkTheme = false,
+  animateOnMount = false,
+}) {
   const sectionRef = useRef(null);
 
   useEffect(() => {
@@ -32,45 +35,59 @@ export default function AboutSection({ isDarkTheme = false }) {
     if (!el) return undefined;
 
     const prefersReducedMotion = window.matchMedia(
-      "(prefers-reduced-motion: reduce)",
+      "(prefers-reduced-motion: reduce)"
     ).matches;
     if (prefersReducedMotion) return undefined;
 
     const ctx = gsap.context(() => {
-      // Animate each [data-bounce-line] independently so BOTH lines grow visibly in the viewport
       const lines = el.querySelectorAll("[data-bounce-line]");
 
-      lines.forEach((line) => {
+      lines.forEach((line, lineIdx) => {
         const chars = line.querySelectorAll(".bounce-char");
 
-        gsap.fromTo(
-          chars,
-          { scale: 0 },
-          {
-            scale: 1,
-            duration: 0.6,
-            ease: "power2.out",
-            stagger: 0.08, // Wider stagger creates the dramatic big-to-tiny staircase wave
-            scrollTrigger: {
-              trigger: line,
-              start: "top 78%", // Starts only once the text itself is well inside the screen
-              end: "top 10%", // Stretches the animation over 75% of viewport height (50% slower)
-              scrub: 1.4, // Smooth inertia lag behind your scroll wheel
-            },
-          },
-        );
+        if (animateOnMount) {
+          gsap.fromTo(
+            chars,
+            { scale: 0 },
+            {
+              scale: 1,
+              duration: 0.75,
+              delay: 0.1 + lineIdx * 0.2,
+              ease: "power3.out",
+              stagger: 0.05,
+            }
+          );
+        } else {
+          gsap.fromTo(
+            chars,
+            { scale: 0 },
+            {
+              scale: 1,
+              duration: 0.6,
+              ease: "power2.out",
+              stagger: 0.08,
+              scrollTrigger: {
+                trigger: line,
+                start: "top 78%",
+                end: "top 10%",
+                scrub: 1.4,
+              },
+            }
+          );
+        }
       });
     }, sectionRef);
 
     return () => ctx.revert();
-  }, []);
+  }, [animateOnMount]);
 
   const headlineColor = isDarkTheme ? "text-vermilion" : "text-navy";
-return (
+
+  return (
     <section
       id="about"
       ref={sectionRef}
-      className="relative z-10 w-full px-5 pt-24 pb-16 sm:px-6 sm:pt-32 lg:px-10 lg:pt-48 lg:pb-24"
+      className="relative z-10 w-full px-5 pt-24 pb-16 sm:px-6 sm:pt-32 lg:px-10 lg:pt-36 lg:pb-24"
     >
       <div
         id="about-content"
@@ -84,13 +101,13 @@ return (
           <BounceWord text="ABOUT" origin="100% 0%" />
         </h2>
 
-        {/* Line 2: On mobile EST LÀ. sits directly under L'ESSENTIEL (order-1), paragraph drops below (order-2) */}
+        {/* Line 2: On mobile ME sits directly under ABOUT (order-1), paragraph drops below (order-2) */}
         <div className="mt-2 sm:mt-4 lg:mt-6 flex flex-col lg:flex-row items-center lg:items-end justify-end gap-8 lg:gap-10">
           <p className="order-2 lg:order-1 hero-word text-center lg:text-right text-offwhite text-xs sm:text-sm lg:text-base leading-[1.22] tracking-normal max-w-lg lg:pb-3">
             SOFTWARE ENGINEER AT COGNIZANT (INTERN TO PROGRAMMER ANALYST),
-            SPECIALIZING IN C#, ASP.NET CORE MICROSERVICES, AWS SERVERLESS,
-            AND FULL-STACK MERN. PROVEN OWNERSHIP OF GLOBAL QSR BACKENDS
-            (PIZZA HUT, KFC), FAULT-TOLERANT WORKFLOWS, AND API INTEGRATIONS.
+            SPECIALIZING IN C#, ASP.NET CORE MICROSERVICES, AWS SERVERLESS, AND
+            FULL-STACK MERN. PROVEN OWNERSHIP OF GLOBAL QSR BACKENDS (PIZZA HUT,
+            KFC), FAULT-TOLERANT WORKFLOWS, AND API INTEGRATIONS.
           </p>
 
           <div
@@ -104,7 +121,10 @@ return (
       </div>
 
       {/* Centered vertical hairline divider */}
-      <div className="mt-16 sm:mt-20 lg:mt-28 flex justify-center" aria-hidden="true">
+      <div
+        className="mt-16 sm:mt-20 lg:mt-28 flex justify-center"
+        aria-hidden="true"
+      >
         <span
           className={`block w-px h-20 lg:h-28 transition-colors duration-700 ${
             isDarkTheme ? "bg-vermilion" : "bg-navy/70"
