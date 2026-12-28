@@ -167,7 +167,7 @@ export default function ContactForm() {
 
           <BlurHeadline
             lines={["START A", "CONVERSATION"]}
-            className="hero-word text-navy text-[clamp(2rem,9.5vw,6.2rem)] leading-[0.9] mb-8"
+            className="hero-word text-navy text-[clamp(2rem,9vw,3.25rem)] lg:text-[clamp(2.2rem,3.6vw,3.6rem)] leading-[0.92] mb-8"
           />
 
           <p className="contact-blur-item font-serif italic text-2xl md:text-3xl text-offwhite leading-snug max-w-md">

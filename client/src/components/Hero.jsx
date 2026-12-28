@@ -85,27 +85,43 @@ export default function Hero() {
   const row2Ref = useRef(null);
   const row3Ref = useRef(null);
 
-  useEffect(() => {
+ useEffect(() => {
     const mm = gsap.matchMedia();
 
+    // Desktop & tablet drift
+    mm.add("(min-width: 768px)", () => {
+      const scrollConfig = {
+        trigger: heroRef.current,
+        start: "top top",
+        end: "bottom top",
+        scrub: 0.8,
+      };
+
+      gsap.to(row1Ref.current, { xPercent: -14, ease: "none", scrollTrigger: scrollConfig });
+      gsap.to(row2Ref.current, { xPercent: -21, ease: "none", scrollTrigger: scrollConfig });
+      gsap.to(row3Ref.current, { xPercent: 28, ease: "none", scrollTrigger: scrollConfig });
+    });
+
+    // Gentler mobile drift
+    mm.add("(max-width: 767px)", () => {
+      const scrollConfig = {
+        trigger: heroRef.current,
+        start: "top top",
+        end: "bottom top",
+        scrub: 0.8,
+      };
+
+      gsap.to(row1Ref.current, { xPercent: -10, ease: "none", scrollTrigger: scrollConfig });
+      gsap.to(row2Ref.current, { xPercent: -16, ease: "none", scrollTrigger: scrollConfig });
+      gsap.to(row3Ref.current, { xPercent: 18, ease: "none", scrollTrigger: scrollConfig });
+    });
+
+    // Shared portrait & tagline animations (all screen sizes)
     const ctx = gsap.context(() => {
-     mm.add("(max-width: 767px)", () => {
-        const scrollConfig = {
-          trigger: heroRef.current,
-          start: "top top",
-          end: "bottom top",
-          scrub: 0.8,
-        };
-
-        gsap.to(row1Ref.current, { xPercent: -10, ease: "none", scrollTrigger: scrollConfig });
-        gsap.to(row2Ref.current, { xPercent: -16, ease: "none", scrollTrigger: scrollConfig });
-        gsap.to(row3Ref.current, { xPercent: 18, ease: "none", scrollTrigger: scrollConfig });
-      });
-
       gsap.fromTo(
         portraitWrapRef.current,
         { scale: 1.07, opacity: 0 },
-        { scale: 1, opacity: 1, duration: 1.25, ease: "power3.out" },
+        { scale: 1, opacity: 1, duration: 1.25, ease: "power3.out" }
       );
 
       gsap.to(portraitWrapRef.current, {
@@ -122,7 +138,7 @@ export default function Hero() {
       gsap.fromTo(
         taglineRef.current,
         { y: 20, opacity: 0 },
-        { y: 0, opacity: 1, duration: 0.9, delay: 0.45, ease: "power3.out" },
+        { y: 0, opacity: 1, duration: 0.9, delay: 0.45, ease: "power3.out" }
       );
     }, heroRef);
 
