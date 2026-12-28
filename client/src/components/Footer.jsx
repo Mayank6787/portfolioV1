@@ -171,6 +171,12 @@ export default function Footer() {
     return () => ctx.revert();
   }, [location.pathname]);
 
+ const footerItems = (
+    location.pathname !== '/'
+      ? [{ label: 'HOME', to: '/' }, ...FOOTER_LINKS]
+      : FOOTER_LINKS
+  ).filter((link) => link.to !== location.pathname);
+
   return (
     <footer
       ref={footerRef}
@@ -178,21 +184,34 @@ export default function Footer() {
     >
       <div className="max-w-5xl mx-auto text-center mb-16 sm:mb-24 md:mb-32">
         <h2
-          className="footer-blur-heading hero-word text-navy text-3xl sm:text-5xl md:text-6xl leading-[0.95] mb-10 sm:mb-12"
+          className="footer-blur-heading hero-word text-navy text-[clamp(1.6rem,7vw,3.75rem)] leading-[0.95] mb-10 sm:mb-12"
           aria-label={headlineLines.join(' ')}
         >
-          {headlineLines.map((line, lineIdx) => (
-            <span key={lineIdx} className="block" aria-hidden="true">
-              {Array.from(line).map((char, charIdx) => (
-                <span
-                  key={`${lineIdx}-${charIdx}`}
-                  className="footer-blur-char inline-block will-change-[transform,filter,opacity]"
-                >
-                  {char === ' ' ? '\u00A0' : char}
-                </span>
-              ))}
-            </span>
-          ))}
+          {headlineLines.map((line, lineIdx) => {
+            const words = line.split(' ');
+            return (
+              <span key={lineIdx} className="block" aria-hidden="true">
+                {words.map((word, wordIdx) => (
+                  <span
+                    key={`${lineIdx}-${wordIdx}`}
+                    className="inline-block whitespace-nowrap"
+                  >
+                    {Array.from(word).map((char, charIdx) => (
+                      <span
+                        key={`${lineIdx}-${wordIdx}-${charIdx}`}
+                        className="footer-blur-char inline-block will-change-[transform,filter,opacity]"
+                      >
+                        {char}
+                      </span>
+                    ))}
+                    {wordIdx < words.length - 1 && (
+                      <span className="inline-block">&nbsp;</span>
+                    )}
+                  </span>
+                ))}
+              </span>
+            );
+          })}
         </h2>
 
         <div className="footer-ovals-wrap flex flex-col sm:flex-row flex-wrap items-center justify-center gap-4 sm:gap-6 md:gap-8">
@@ -208,14 +227,14 @@ export default function Footer() {
       </div>
 
       <div className="flex flex-col sm:flex-row items-center sm:items-end justify-between gap-6">
-        <div className="flex flex-wrap items-center justify-center sm:justify-start gap-2 sm:gap-2.5">
-          {FOOTER_LINKS.map((link) =>
+        <div className="flex flex-nowrap sm:flex-wrap items-center justify-center sm:justify-start gap-2 sm:gap-2.5">
+          {footerItems.map((link) =>
             link.to ? (
               <RollButton
                 key={link.label}
                 to={link.to}
                 glass
-                className="px-4 py-2 text-[11px] sm:text-xs"
+                className="px-3 py-1.5 sm:px-4 sm:py-2 text-[10px] sm:text-xs whitespace-nowrap"
               >
                 {link.label}
               </RollButton>
@@ -225,7 +244,7 @@ export default function Footer() {
                 href={link.target}
                 glass
                 onClick={(e) => handleFooterNav(e, link.target)}
-                className="px-4 py-2 text-[11px] sm:text-xs"
+                className="px-3 py-1.5 sm:px-4 sm:py-2 text-[10px] sm:text-xs whitespace-nowrap"
               >
                 {link.label}
               </RollButton>

@@ -24,10 +24,11 @@ export default function Navbar({ isDarkTheme = false }) {
     scrollToTarget(target);
   };
 
-  const items =
+const items = (
     location.pathname !== "/"
       ? [{ label: "HOME", to: "/" }, ...NAV_ITEMS]
-      : NAV_ITEMS;
+      : NAV_ITEMS
+  ).filter((item) => item.to !== location.pathname);
 
   return (
     <header className="fixed top-4 left-4 right-4 sm:right-auto sm:top-6 sm:left-6 md:top-8 md:left-10 z-50">

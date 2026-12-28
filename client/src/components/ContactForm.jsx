@@ -11,18 +11,31 @@ const INITIAL_FORM = { name: "", email: "", message: "" };
 function BlurHeadline({ lines, className = "" }) {
   return (
     <h2 className={className} aria-label={lines.join(" ")}>
-      {lines.map((line, lineIdx) => (
-        <span key={lineIdx} className="block" aria-hidden="true">
-          {Array.from(line).map((char, charIdx) => (
-            <span
-              key={`${lineIdx}-${charIdx}`}
-              className="contact-blur-char inline-block will-change-[transform,filter,opacity]"
-            >
-              {char === " " ? "\u00A0" : char}
-            </span>
-          ))}
-        </span>
-      ))}
+      {lines.map((line, lineIdx) => {
+        const words = line.split(" ");
+        return (
+          <span key={lineIdx} className="block" aria-hidden="true">
+            {words.map((word, wordIdx) => (
+              <span
+                key={`${lineIdx}-${wordIdx}`}
+                className="inline-block whitespace-nowrap"
+              >
+                {Array.from(word).map((char, charIdx) => (
+                  <span
+                    key={`${lineIdx}-${wordIdx}-${charIdx}`}
+                    className="contact-blur-char inline-block will-change-[transform,filter,opacity]"
+                  >
+                    {char}
+                  </span>
+                ))}
+                {wordIdx < words.length - 1 && (
+                  <span className="inline-block">&nbsp;</span>
+                )}
+              </span>
+            ))}
+          </span>
+        );
+      })}
     </h2>
   );
 }
@@ -154,7 +167,7 @@ export default function ContactForm() {
 
           <BlurHeadline
             lines={["START A", "CONVERSATION"]}
-            className="hero-word text-navy text-[clamp(2.8rem,6.2vw,6.2rem)] leading-[0.9] mb-8"
+            className="hero-word text-navy text-[clamp(2rem,9.5vw,6.2rem)] leading-[0.9] mb-8"
           />
 
           <p className="contact-blur-item font-serif italic text-2xl md:text-3xl text-offwhite leading-snug max-w-md">

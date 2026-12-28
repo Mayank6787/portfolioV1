@@ -89,7 +89,7 @@ export default function Hero() {
     const mm = gsap.matchMedia();
 
     const ctx = gsap.context(() => {
-      mm.add("(min-width: 768px)", () => {
+     mm.add("(max-width: 767px)", () => {
         const scrollConfig = {
           trigger: heroRef.current,
           start: "top top",
@@ -97,22 +97,9 @@ export default function Hero() {
           scrub: 0.8,
         };
 
-        // First two words slide LEFT, third word slides RIGHT
-        gsap.to(row1Ref.current, {
-          xPercent: -14,
-          ease: "none",
-          scrollTrigger: scrollConfig,
-        });
-        gsap.to(row2Ref.current, {
-          xPercent: -21,
-          ease: "none",
-          scrollTrigger: scrollConfig,
-        });
-        gsap.to(row3Ref.current, {
-          xPercent: 28,
-          ease: "none",
-          scrollTrigger: scrollConfig,
-        });
+        gsap.to(row1Ref.current, { xPercent: -10, ease: "none", scrollTrigger: scrollConfig });
+        gsap.to(row2Ref.current, { xPercent: -16, ease: "none", scrollTrigger: scrollConfig });
+        gsap.to(row3Ref.current, { xPercent: 18, ease: "none", scrollTrigger: scrollConfig });
       });
 
       gsap.fromTo(

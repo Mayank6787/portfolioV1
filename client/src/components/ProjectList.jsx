@@ -37,19 +37,13 @@ function ProjectCard({
       {/* Bottom dark gradient scrim */}
       <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent" />
 
-      {/* Top-left circular index badge + solid vermilion action circle */}
+    {/* Top-left circular index badge + solid vermilion action circle */}
       <div className="absolute top-5 left-5 flex flex-col items-center gap-3">
-        <span className="flex h-10 w-10 items-center justify-center rounded-full border border-offwhite/60 text-[11px] font-medium tracking-widest text-offwhite backdrop-blur-sm">
+        <span className="flex h-10 w-10 items-center justify-center rounded-full border border-offwhite/70 bg-black/45 text-[11px] font-medium tracking-widest text-offwhite backdrop-blur-sm">
           {project.id}
         </span>
         <span className="flex h-10 w-10 items-center justify-center rounded-full bg-vermilion text-offwhite transition-transform duration-300 ease-out group-hover:scale-110">
-          <svg
-            width="14"
-            height="14"
-            viewBox="0 0 16 16"
-            fill="currentColor"
-            aria-hidden="true"
-          >
+          <svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
             <path d="M4 3l9 5-9 5V3z" />
           </svg>
         </span>
@@ -57,10 +51,10 @@ function ProjectCard({
 
       {/* Bottom editorial title & role */}
       <div className="absolute bottom-5 left-5 right-5 text-right">
-        <h3 className="hero-word text-offwhite text-3xl sm:text-4xl lg:text-5xl leading-[0.9]">
+        <h3 className="hero-word text-offwhite text-2xl sm:text-3xl lg:text-4xl leading-[0.95]">
           {project.title}
         </h3>
-        <p className="mt-1.5 text-[11px] md:text-xs uppercase tracking-widest text-offwhite/80">
+        <p className="mt-1.5 text-[11px] md:text-xs uppercase tracking-widest text-offwhite/85">
           {project.role}
         </p>
       </div>
@@ -119,28 +113,45 @@ export default function ProjectList({ isDarkTheme = false }) {
         </RollButton>
       </div>
 
-      {/* Row 1: Asymmetric 40/60 split with staggered vertical offset */}
-      <div className="grid grid-cols-1 md:grid-cols-12 gap-6 md:gap-8 items-start mb-8 md:mb-12">
+   {/* Row 1: 1-col mobile/tablet, asymmetric 5/7 split on desktop (lg+) */}
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start mb-6 lg:mb-12">
         {first && (
-          <div className="md:col-span-5 parallax-slow">
-            <ProjectCard project={first} aspectClass="aspect-[3/4]" />
+          <div className="lg:col-span-5 parallax-slow">
+            <ProjectCard
+              project={first}
+              aspectClass="aspect-[4/5] sm:aspect-[16/11] lg:aspect-[3/4]"
+            />
           </div>
         )}
         {second && (
-          <div className="md:col-span-7 md:mt-28 parallax-fast">
-            <ProjectCard project={second} aspectClass="aspect-[16/10]" />
+          <div className="lg:col-span-7 lg:mt-28 parallax-fast">
+            <ProjectCard
+              project={second}
+              aspectClass="aspect-[4/5] sm:aspect-[16/11] lg:aspect-[16/10]"
+            />
           </div>
         )}
       </div>
 
-      {/* Row 2: 3-column editorial grid */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8">
+      {/* Row 2: 1-col mobile/tablet, asymmetric 7/5 split on desktop (fills full width with 4 projects) */}
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
         {rest.map((project, idx) => (
           <div
             key={project.id}
-            className={idx % 2 === 1 ? "parallax-fast" : "parallax-slow"}
+            className={
+              idx % 2 === 0
+                ? "lg:col-span-7 parallax-slow"
+                : "lg:col-span-5 lg:mt-16 parallax-fast"
+            }
           >
-            <ProjectCard project={project} aspectClass="aspect-[4/5]" />
+            <ProjectCard
+              project={project}
+              aspectClass={
+                idx % 2 === 0
+                  ? "aspect-[4/5] sm:aspect-[16/11] lg:aspect-[16/10]"
+                  : "aspect-[4/5] sm:aspect-[16/11] lg:aspect-square"
+              }
+            />
           </div>
         ))}
       </div>
