@@ -39,7 +39,7 @@ export default function RollButton({
   const hoverColor = darkSurface ? "#11223E" : "#FB5724";
 
   const handleEnter = () => {
-    if (disabled) return;
+    if (disabled || glass) return;
     gsap.killTweensOf([pillRef.current, topTextRef.current, bottomTextRef.current]);
 
     if (!glass) {
@@ -59,7 +59,7 @@ export default function RollButton({
   };
 
   const handleLeave = () => {
-    if (disabled) return;
+    if (disabled || glass) return;
     gsap.killTweensOf([pillRef.current, topTextRef.current, bottomTextRef.current]);
 
     if (!glass) {
@@ -111,7 +111,9 @@ const sharedClasses = [
     .filter(Boolean)
     .join(" ");
 
-  const content = (
+const content = glass ? (
+    <span className="block leading-none">{children}</span>
+  ) : (
     <span className="relative block overflow-hidden h-[1.2em] leading-[1.2em]">
       <span ref={topTextRef} className="block h-[1.2em] leading-[1.2em] will-change-transform">
         {children}
